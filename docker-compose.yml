@@ -1,0 +1,16 @@
+services:
+  tile-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        TILE_ZOOM: "20-23"  # High-res tiles; adjust for build time and size
+    ports:
+      - "8090:8090"
+    volumes:
+      - /home/tric/backend/tile_server/tilesets:/tilesets:rw
+    environment:
+      - DEFAULT_SOURCE_ID=ranch_34
+    # restart: unless-stopped
+
+
